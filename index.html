@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Devansh AvenAI Hub - One Hub. Pure AvenAI Power.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono for Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFD1DC',
+                            lavender: '#E6E6FA',
+                            sky: '#87CEEB',
+                        },
+                        neon: {
+                            purple: '#A855F7',
+                            blue: '#3B82F6',
+                            pink: '#EC4899',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 999px;
+            border: 2px solid transparent;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.4);
+        }
+
+        /* Ambient Glow & Layer Blurs */
+        .ambient-glow-1 {
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, rgba(0,0,0,0) 70%);
+        }
+        .ambient-glow-2 {
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, rgba(0,0,0,0) 70%);
+        }
+        .ambient-glow-3 {
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Claymorphic Touches */
+        .clay-btn {
+            box-shadow: inset 2px 2px 4px rgba(255,255,255,0.4), 
+                        inset -2px -2px 4px rgba(0,0,0,0.05),
+                        0 10px 15px -3px rgba(139, 92, 246, 0.1);
+        }
+        .dark .clay-btn {
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.1), 
+                        inset -2px -2px 4px rgba(0,0,0,0.6),
+                        0 10px 15px -3px rgba(0,0,0,0.3);
+        }
+
+        /* Shimmer Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-loading {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* Custom Floating Animation */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .floating-element {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        /* Neon Border Pulse */
+        @keyframes neon-pulse {
+            0%, 100% { border-color: rgba(168, 85, 247, 0.3); box-shadow: 0 0 10px rgba(168, 85, 247, 0.1); }
+            50% { border-color: rgba(59, 130, 246, 0.6); box-shadow: 0 0 20px rgba(59, 130, 246, 0.25); }
+        }
+        .neon-border-active {
+            animation: neon-pulse 3s infinite;
+        }
+
+        /* Custom Mouse Follower */
+        .cursor-glow {
+            position: fixed;
+            pointer-events: none;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Theme Transition Overrides */
+        .theme-transition {
+            transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        /* Prevent system text sizing jumps */
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+    </style>
+</head>
+<body class="bg-[#F8F9FD] dark:bg-[#070913] text-slate-800 dark:text-slate-100 font-sans min-h-screen relative overflow-x-hidden theme-transition pb-8">
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursorGlow" class="cursor-glow hidden md:block"></div>
+
+    <!-- Interactive Background Particles Canvas -->
+    <canvas id="bgParticles" class="absolute inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Floating Background Lighting Layers -->
+    <div class="absolute top-0 left-[-20%] w-[100%] sm:w-[60%] h-[40%] sm:h-[60%] ambient-glow-1 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div class="absolute top-[30%] right-[-10%] w-[100%] sm:w-[50%] h-[40%] sm:h-[50%] ambient-glow-2 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div class="absolute bottom-[10%] left-[10%] w-[100%] sm:w-[50%] h-[40%] sm:h-[50%] ambient-glow-3 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+    <audio id="clickSound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YT9vT19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f" preload="auto"></audio>
+
+    <div id="loaderScreen" class="fixed inset-0 bg-[#070913] z-50 flex flex-col justify-center items-center transition-opacity duration-1000 px-4">
+        <div class="relative flex flex-col items-center w-full max-w-sm">
+            <!-- Animated Futuristic Tech Logo Orb -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-purple-500/20 border-t-purple-500 flex items-center justify-center animate-spin mb-6 relative">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-4 border-blue-500/20 border-b-blue-400 animate-spin absolute" style="animation-direction: reverse;"></div>
+                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-400 shadow-lg shadow-purple-500/50 absolute animate-ping"></div>
+            </div>
+            
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 text-center">
+                DEVANSH AVENAI HUB
+            </h1>
+            <p id="loaderStatus" class="text-[10px] sm:text-xs text-purple-300/60 font-mono tracking-widest mt-2 uppercase text-center">
+                Initializing AvenAI Core...
+            </p>
+
+            <!-- Loading Percentage -->
+            <div class="mt-6 sm:mt-8 font-mono text-lg sm:text-xl text-purple-400 font-bold" id="loaderPercent">0%</div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-[3px] bg-slate-800 rounded-full mt-4 overflow-hidden relative">
+                <div id="loaderProgress" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-400 w-0 transition-all duration-100"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 w-full z-40 glass-panel border-b transition-all duration-300">
+        <!-- Top scroll progress indicator -->
+        <div class="w-full h-[3px] bg-slate-200 dark:bg-slate-800">
+            <div id="scrollProgress" class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-400 w-0"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer select-none" onclick="scrollToTop()">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-purple-500 via-pink-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+                    <span class="text-white font-black text-lg sm:text-xl font-mono">A</span>
+                </div>
+                <span class="font-extrabold tracking-tight text-lg sm:text-xl bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 dark:from-purple-400 dark:via-pink-400 dark:to-blue-400">
+                    Devansh AvenAI Hub
+                </span>
+            </div>
+
+            <!-- Main Navigation Shortcuts (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-1">
+                <a href="#exploreModels" class="px-3 py-2 text-sm font-semibold hover:text-purple-500 dark:hover:text-purple-400 transition-colors">AvenAI Models</a>
+                <a href="#workspace" onclick="switchMainTab('chat')" class="px-3 py-2 text-sm font-semibold hover:text-purple-500 dark:hover:text-purple-400 transition-colors">Chat Workspace</a>
+                <a href="#workspace" onclick="switchMainTab('codex')" class="px-3 py-2 text-sm font-semibold hover:text-purple-500 dark:hover:text-purple-400 transition-colors">Codex Terminal</a>
+                <a href="#workspace" onclick="switchMainTab('research')" class="px-3 py-2 text-sm font-semibold hover:text-purple-500 dark:hover:text-purple-400 transition-colors">Deep Research</a>
+                <a href="#workspace" onclick="switchMainTab('image')" class="px-3 py-2 text-sm font-semibold hover:text-purple-500 dark:hover:text-purple-400 transition-colors">Dream Studio</a>
+                <a href="#modularCode" class="px-3 py-2 text-sm font-semibold hover:text-purple-500 dark:hover:text-purple-400 transition-colors">API Architecture</a>
+            </nav>
+
+            <!-- Quick Utilities (Sound, Theme, Workspace Key Trigger) -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Sound Toggle -->
+                <button onclick="toggleAudio()" id="audioToggle" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl glass-panel flex items-center justify-center hover:scale-105 active:scale-95 transition-all text-slate-600 dark:text-slate-300" title="Toggle Synthesizer Feedback">
+                    <i class="fa-solid fa-volume-xmark text-xs sm:text-sm"></i>
+                </button>
+                
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl glass-panel flex items-center justify-center hover:scale-105 active:scale-95 transition-all text-slate-600 dark:text-slate-300" title="Toggle Vision Mode">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xs sm:text-sm"></i>
+                </button>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button onclick="toggleMobileMenu()" class="flex md:hidden w-9 h-9 rounded-xl glass-panel items-center justify-center hover:scale-105 active:scale-95 transition-all text-slate-600 dark:text-slate-300">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+
+                <!-- Start Action Button (Desktop Only) -->
+                <a href="#workspace" class="hidden sm:inline-flex items-center space-x-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold text-sm shadow-md transition-all duration-300 hover:scale-[1.03] active:scale-95 clay-btn">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation Overlay -->
+        <div id="mobileMenuDrawer" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070913]/95 backdrop-blur-xl transition-all duration-300">
+            <nav class="flex flex-col p-4 space-y-2">
+                <a href="#exploreModels" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-xl hover:bg-purple-500/10 text-sm font-semibold transition-colors flex items-center space-x-3">
+                    <i class="fa-solid fa-layer-group text-purple-500 w-5 text-center"></i>
+                    <span>AvenAI Models</span>
+                </a>
+                <a href="#workspace" onclick="toggleMobileMenu(); switchMainTab('chat')" class="px-4 py-3 rounded-xl hover:bg-purple-500/10 text-sm font-semibold transition-colors flex items-center space-x-3">
+                    <i class="fa-solid fa-comments text-purple-500 w-5 text-center"></i>
+                    <span>Multi-AI Dialog</span>
+                </a>
+                <a href="#workspace" onclick="toggleMobileMenu(); switchMainTab('codex')" class="px-4 py-3 rounded-xl hover:bg-purple-500/10 text-sm font-semibold transition-colors flex items-center space-x-3">
+                    <i class="fa-solid fa-code text-purple-500 w-5 text-center"></i>
+                    <span>Codex Terminal</span>
+                </a>
+                <a href="#workspace" onclick="toggleMobileMenu(); switchMainTab('research')" class="px-4 py-3 rounded-xl hover:bg-purple-500/10 text-sm font-semibold transition-colors flex items-center space-x-3">
+                    <i class="fa-solid fa-magnifying-glass-chart text-purple-500 w-5 text-center"></i>
+                    <span>Deep Research Node</span>
+                </a>
+                <a href="#workspace" onclick="toggleMobileMenu(); switchMainTab('image')" class="px-4 py-3 rounded-xl hover:bg-purple-500/10 text-sm font-semibold transition-colors flex items-center space-x-3">
+                    <i class="fa-solid fa-wand-magic-sparkles text-purple-500 w-5 text-center"></i>
+                    <span>Dream Studio</span>
+                </a>
+                <a href="#modularCode" class="px-4 py-3 rounded-xl hover:bg-purple-500/10 text-sm font-semibold transition-colors flex items-center space-x-3">
+                    <i class="fa-solid fa-cubes text-purple-500 w-5 text-center"></i>
+                    <span>API Architecture</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-16 pb-16 sm:pb-24 text-center z-10 overflow-hidden">
+        <!-- Floating Ambient Glow Behind Hero -->
+        <div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-[85%] sm:w-[70%] h-[30%] bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8">
+            <!-- Mini Floating Badge -->
+            <div class="inline-flex items-center space-x-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass-panel border shadow-lg border-purple-500/10 scale-95 animate-pulse">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+                </span>
+                <span class="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-purple-600 dark:text-purple-300 uppercase">AvenAI Fusion Suite v3.5</span>
+            </div>
+
+            <!-- Majestic Main Title -->
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
+                <span class="block">One Hub.</span>
+                <span class="block mt-1 sm:mt-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 dark:from-purple-400 dark:via-pink-400 dark:to-blue-400 leading-tight pb-1">
+                    Infinite Intelligence.
+                </span>
+            </h1>
+
+            <!-- Engaging Subtext -->
+            <p class="text-sm sm:text-base md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-light leading-relaxed px-2">
+                Access, orchestrate, and code with the world's premier neural networks—powered entirely by the unified AvenAI (Gemini-native) API engine—all merged into one highly-responsive, fully-molded workspace.
+            </p>
+
+            <!-- Command Action Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-4 px-4 sm:px-0">
+                <a href="#workspace" onclick="switchMainTab('chat')" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-purple-500 to-pink-500 hover:from-purple-500 hover:to-pink-400 text-white font-bold tracking-wide shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all duration-300 hover:scale-[1.05] active:scale-95 text-center cursor-pointer clay-btn text-sm sm:text-base">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Start Chatting
+                </a>
+                <a href="#exploreModels" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl glass-panel border border-slate-300 dark:border-slate-800 text-slate-800 dark:text-slate-100 font-bold transition-all duration-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:scale-[1.03] active:scale-95 text-center text-sm sm:text-base">
+                    Explore AvenAI Grid
+                </a>
+            </div>
+
+            <!-- Live Stat Ticker -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto pt-8 sm:pt-12 text-slate-500 dark:text-slate-400 px-2 sm:px-0">
+                <div class="p-3 sm:p-4 rounded-2xl glass-panel border">
+                    <div class="text-xl sm:text-2xl font-extrabold text-purple-600 dark:text-purple-400">AvenAI</div>
+                    <div class="text-[9px] sm:text-xs uppercase tracking-wider font-mono">Core Engine</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl glass-panel border">
+                    <div class="text-xl sm:text-2xl font-extrabold text-blue-500">100%</div>
+                    <div class="text-[9px] sm:text-xs uppercase tracking-wider font-mono">Unified API</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl glass-panel border">
+                    <div class="text-xl sm:text-2xl font-extrabold text-pink-500">Dual</div>
+                    <div class="text-[9px] sm:text-xs uppercase tracking-wider font-mono">Visual Themes</div>
+                </div>
+                <div class="p-3 sm:p-4 rounded-2xl glass-panel border">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-500">&lt;20ms</div>
+                    <div class="text-[9px] sm:text-xs uppercase tracking-wider font-mono">Local Latency</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="flex justify-center mt-12 sm:mt-16 animate-bounce">
+            <a href="#exploreModels" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-panel border flex items-center justify-center text-slate-400 hover:text-purple-500 transition-colors">
+                <i class="fa-solid fa-chevron-down text-xs sm:text-sm"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- AI Grid / Model Showcase Section -->
+    <section id="exploreModels" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 z-10">
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3 sm:space-y-4 px-2">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">The Neural AvenAI Grid</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-light">Select an AvenAI pipeline configuration below to instantly swap active neural modes, compile software scripts, or generate artwork.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- AvenAI 3.5 Flash Card -->
+            <div class="model-card group relative p-6 sm:p-8 rounded-3xl glass-panel border overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between" onclick="launchWorkspaceModel('avenai-3.5-flash', 'chat')">
+                <div>
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-bl-full blur-xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center space-x-4 mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-100 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl sm:text-2xl group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold">AvenAI 3.5 Flash</h3>
+                            <span class="text-[10px] sm:text-xs font-mono text-purple-600 dark:text-purple-400">High-Speed Conversational</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-6 leading-relaxed">
+                        AvenAI's high-speed conversational engine. Optimized for fast dialogue generation, creative writing, translation logic, and document summaries.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between mt-auto pt-2">
+                    <span class="text-[10px] sm:text-xs font-mono text-slate-400">AvenAI Status: <span class="text-emerald-500">Ready</span></span>
+                    <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 hover:bg-purple-500 hover:text-white font-bold text-xs sm:text-sm transition-all">Launch Console</button>
+                </div>
+            </div>
+
+            <!-- AvenAI 3.1 Pro Card -->
+            <div class="model-card group relative p-6 sm:p-8 rounded-3xl glass-panel border overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between" onclick="launchWorkspaceModel('avenai-3.1-pro', 'chat')">
+                <div>
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-bl-full blur-xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center space-x-4 mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl sm:text-2xl group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold">AvenAI 3.1 Pro</h3>
+                            <span class="text-[10px] sm:text-xs font-mono text-blue-600 dark:text-blue-400">Deep Reasoning Logic</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-6 leading-relaxed">
+                        Thoughtful and long-form logical thinking model. Handles multi-step mathematical workflows, dense structural parsing, and advanced coding schemas.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between mt-auto pt-2">
+                    <span class="text-[10px] sm:text-xs font-mono text-slate-400">Thinking Mode: <span class="text-blue-400">Active</span></span>
+                    <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500 hover:text-white font-bold text-xs sm:text-sm transition-all">Launch Console</button>
+                </div>
+            </div>
+
+            <!-- Deep Research Card -->
+            <div class="model-card group relative p-6 sm:p-8 rounded-3xl glass-panel border overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between" onclick="launchWorkspaceModel('avenai-3.5-flash', 'research')">
+                <div>
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-bl-full blur-xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center space-x-4 mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl sm:text-2xl group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold">Deep Research</h3>
+                            <span class="text-[10px] sm:text-xs font-mono text-emerald-600 dark:text-emerald-400">Search Grounded Engine</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-6 leading-relaxed">
+                        Explores the live web natively. Leverages Google search-grounding vectors within AvenAI to fetch current trends, cite URLs, and present source listings.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between mt-auto pt-2">
+                    <span class="text-[10px] sm:text-xs font-mono text-slate-400">AvenAI Grounding: <span class="text-emerald-500">Enabled</span></span>
+                    <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-bold text-xs sm:text-sm transition-all">Launch Console</button>
+                </div>
+            </div>
+
+            <!-- Codex Card -->
+            <div class="model-card group relative p-6 sm:p-8 rounded-3xl glass-panel border overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between" onclick="launchWorkspaceModel('avenai-3.5-flash', 'codex')">
+                <div>
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-bl-full blur-xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center space-x-4 mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-pink-100 dark:bg-pink-950/40 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xl sm:text-2xl group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold">Codex AvenAI</h3>
+                            <span class="text-[10px] sm:text-xs font-mono text-pink-600 dark:text-pink-400">Software Architect</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-6 leading-relaxed">
+                        AvenAI code building pipeline. Instruct Codex to write semantic layouts and run the dynamic output live in our adaptive viewport sandbox frame.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between mt-auto pt-2">
+                    <span class="text-[10px] sm:text-xs font-mono text-slate-400">Sandbox Preview: <span class="text-emerald-500">Ready</span></span>
+                    <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 hover:bg-pink-500 hover:text-white font-bold text-xs sm:text-sm transition-all">Launch Console</button>
+                </div>
+            </div>
+
+            <!-- Dream Studio Card -->
+            <div class="model-card group relative p-6 sm:p-8 rounded-3xl glass-panel border overflow-hidden cursor-pointer transition-all duration-300 flex flex-col justify-between" onclick="launchWorkspaceModel('avenai-3.5-flash', 'image')">
+                <div>
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full blur-xl group-hover:scale-150 transition-transform"></div>
+                    <div class="flex items-center space-x-4 mb-4 sm:mb-6">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl sm:text-2xl group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold">Dream Studio</h3>
+                            <span class="text-[10px] sm:text-xs font-mono text-indigo-600 dark:text-indigo-400">Aesthetic Image Creation</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-6 leading-relaxed">
+                        Natively generate visuals via the AvenAI Imagen-Suite engine. Features seamless high-resolution base64 rendering directly onto your screen.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between mt-auto pt-2">
+                    <span class="text-[10px] sm:text-xs font-mono text-slate-400">Imagen 3.1: <span class="text-emerald-500">Active</span></span>
+                    <button class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500 hover:text-white font-bold text-xs sm:text-sm transition-all">Launch Console</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN WORKSPACE PLATFORM SYSTEM -->
+    <section id="workspace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 z-10 relative">
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3 sm:space-y-4 px-2">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">Main AvenAI Console</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-light font-sans">Interact directly with the integrated models below. Toggle workspaces to access real sandbox executions, search-grounded deep research networks, or fast cinematic image creation.</p>
+        </div>
+
+        <!-- Glassmorphic Dashboard Console Wrapper -->
+        <div class="w-full rounded-3xl glass-panel shadow-2xl border overflow-hidden flex flex-col lg:flex-row min-h-[500px] lg:min-h-[680px]">
+            
+            <!-- Side Controls / Mobile Tab Bar -->
+            <div class="w-full lg:w-80 bg-slate-500/5 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-6">
+                <div class="space-y-4 sm:space-y-6">
+                    <!-- Section Title (Desktop Only) -->
+                    <div class="hidden lg:block">
+                        <h4 class="text-xs font-mono font-bold tracking-wider uppercase text-purple-600 dark:text-purple-400 mb-2">AvenAI Controls</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Adjust the model engine, styling, and system properties.</p>
+                    </div>
+
+                    <!-- Mode Tab Toggles: Flex Horizontal Swipe on Mobile/Tablet, Vertical Stack on Desktop -->
+                    <div class="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-2 lg:pb-0 scrollbar-none snap-x snap-mandatory">
+                        <!-- Chat Tab Button -->
+                        <button onclick="switchMainTab('chat')" id="tabBtn-chat" class="snap-start shrink-0 min-w-[160px] lg:w-full px-4 py-3 rounded-xl flex items-center justify-between transition-all bg-purple-500 text-white font-semibold text-xs sm:text-sm shadow">
+                            <span class="flex items-center space-x-3">
+                                <i class="fa-solid fa-comments"></i>
+                                <span>Multi-AI Dialog</span>
+                            </span>
+                            <span class="text-[9px] bg-white/20 px-1.5 py-0.5 rounded font-mono">Live</span>
+                        </button>
+                        <!-- Codex Tab Button -->
+                        <button onclick="switchMainTab('codex')" id="tabBtn-codex" class="snap-start shrink-0 min-w-[160px] lg:w-full px-4 py-3 rounded-xl flex items-center justify-between transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-500/10 font-semibold text-xs sm:text-sm">
+                            <span class="flex items-center space-x-3">
+                                <i class="fa-solid fa-code"></i>
+                                <span>Codex Terminal</span>
+                            </span>
+                            <span class="text-[9px] bg-purple-500/10 text-purple-400 px-1.5 py-0.5 rounded font-mono">IDE</span>
+                        </button>
+                        <!-- Deep Research Tab Button -->
+                        <button onclick="switchMainTab('research')" id="tabBtn-research" class="snap-start shrink-0 min-w-[160px] lg:w-full px-4 py-3 rounded-xl flex items-center justify-between transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-500/10 font-semibold text-xs sm:text-sm">
+                            <span class="flex items-center space-x-3">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                <span>Deep Research</span>
+                            </span>
+                            <span class="text-[9px] bg-purple-500/10 text-purple-400 px-1.5 py-0.5 rounded font-mono">Web</span>
+                        </button>
+                        <!-- Dream Studio Tab Button -->
+                        <button onclick="switchMainTab('image')" id="tabBtn-image" class="snap-start shrink-0 min-w-[160px] lg:w-full px-4 py-3 rounded-xl flex items-center justify-between transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-500/10 font-semibold text-xs sm:text-sm">
+                            <span class="flex items-center space-x-3">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Dream Studio</span>
+                            </span>
+                            <span class="text-[9px] bg-purple-500/10 text-purple-400 px-1.5 py-0.5 rounded font-mono">Art</span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Collapsible Accordion Wrapper for Settings / Configuration -->
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3 lg:border-t-0 lg:pt-0">
+                        <button onclick="toggleMobileConfigAccordion()" class="lg:hidden w-full flex items-center justify-between py-2 text-xs font-mono text-purple-600 dark:text-purple-400 font-bold uppercase tracking-widest outline-none">
+                            <span>Engine Configuration</span>
+                            <i id="accordionIcon" class="fa-solid fa-chevron-down transition-transform"></i>
+                        </button>
+
+                        <div id="settingsAccordionContent" class="hidden lg:block space-y-4 sm:space-y-6 pt-3 lg:pt-0">
+                            <!-- Divider (Desktop only) -->
+                            <hr class="hidden lg:block border-slate-200 dark:border-slate-800">
+
+                            <!-- Engine Picker Details -->
+                            <div class="space-y-3">
+                                <label class="text-[10px] sm:text-[11px] font-mono tracking-widest text-slate-400 uppercase">Engine Routing Pipeline</label>
+                                <select id="engineSelector" class="w-full px-3 py-2.5 rounded-xl glass-panel border border-slate-300 dark:border-slate-800 text-xs sm:text-sm focus:ring-2 focus:ring-purple-500 outline-none text-slate-800 dark:text-slate-200 cursor-pointer" onchange="onEngineChanged()">
+                                    <option value="avenai-3.5-flash" selected>AvenAI 3.5 Flash</option>
+                                    <option value="avenai-3.1-pro">AvenAI 3.1 Pro (Reasoning)</option>
+                                </select>
+                                <div class="p-3 rounded-xl bg-purple-500/5 border border-purple-500/10 text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed space-y-1">
+                                    <span class="font-bold text-purple-400 block"><i class="fa-solid fa-circle-info mr-1"></i> AvenAI native Core Routing</span>
+                                    <span>All requests are routed directly to the native Google Generative AI REST endpoints with seamless performance.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagnostics Status Foot -->
+                <div id="diagnosticsFoot" class="hidden lg:flex flex-col space-y-3 pt-6 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>API Link Status</span>
+                        <span class="text-emerald-500 flex items-center"><span class="h-2 w-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span> AvenAI Active</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>Local Sound Synth</span>
+                        <span id="synthStatusText" class="text-red-500">Off</span>
+                    </div>
+                    <button onclick="openApiSetup()" class="w-full py-2.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 text-xs font-mono hover:text-purple-400 transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-key"></i>
+                        <span>Configure AvenAI Keys</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Workspace Subpanels Switchable Container -->
+            <div class="flex-1 p-4 sm:p-6 flex flex-col justify-between min-h-[450px] sm:min-h-[550px] relative">
+                
+                <!-- SUBPANEL 1: CORE CHAT WORKSPACE -->
+                <div id="subpanel-chat" class="flex-1 flex flex-col justify-between space-y-4">
+                    <!-- Chat Console Log Header -->
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div id="activeModelAvatar" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-base sm:text-lg">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xs sm:text-sm tracking-wide" id="activeModelTitle">AvenAI 3.5 Flash</h4>
+                                <span class="text-[10px] sm:text-xs text-slate-400" id="activeModelSubtitle">Realtime conversational dialogue matrix.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <button onclick="clearChatLog()" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-red-400 transition-all" title="Clear Workspace Console log">
+                                <i class="fa-solid fa-trash-can text-xs sm:text-sm"></i>
+                            </button>
+                            <button onclick="downloadChatLog()" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-purple-400 transition-all" title="Save / Export Chat Session Log">
+                                <i class="fa-solid fa-download text-xs sm:text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Log Messages Output Pane -->
+                    <div id="chatMessageLog" class="flex-1 overflow-y-auto space-y-4 max-h-[300px] sm:max-h-[350px] pr-1">
+                        <!-- Bot Initial Greetings -->
+                        <div class="flex items-start space-x-2.5 sm:space-x-3">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-purple-500 to-blue-500 text-white flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0 shadow">
+                                AI
+                            </div>
+                            <div class="p-3 rounded-2xl glass-panel max-w-[90%] sm:max-w-[85%] text-xs sm:text-sm leading-relaxed border shadow-sm">
+                                Greetings, engineer. Welcome to the **Devansh AvenAI Hub**. The AvenAI neural link is fully operational and connected.
+                                <br><br>
+                                How may I assist your engineering processes today? You can write analytical prompts, ask for UI structures, or try the specialized **Codex, Research, and Dream Studio** options.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading / Typing Indicator -->
+                    <div id="chatLoadingIndicator" class="hidden items-center space-x-2 sm:space-x-3 opacity-80 animate-pulse pl-1">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-purple-500 text-white flex items-center justify-center text-[10px] sm:text-xs shrink-0">
+                            <i class="fa-solid fa-circle-notch animate-spin"></i>
+                        </div>
+                        <div class="px-3 py-1.5 sm:py-2.5 rounded-2xl bg-purple-500/5 border border-purple-500/10 text-[10px] sm:text-xs font-mono text-purple-400">
+                            Querying AvenAI Neural Link...
+                        </div>
+                    </div>
+
+                    <!-- Workspace Dynamic Action Input Area -->
+                    <div class="flex items-end space-x-2 bg-slate-500/5 dark:bg-slate-900/40 p-2 rounded-2xl border border-slate-300 dark:border-slate-800 focus-within:border-purple-500/60 transition-all">
+                        <textarea id="chatInput" rows="1" onkeydown="handleInputKeyPress(event)" placeholder="Formulate complex queries..." class="flex-1 bg-transparent border-0 outline-none focus:ring-0 text-xs sm:text-sm resize-none text-slate-800 dark:text-slate-100 max-h-32 min-h-[30px] font-sans pt-1.5 px-2"></textarea>
+                        <button id="sendChatBtn" onclick="submitChatPrompt()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow shrink-0">
+                            <i class="fa-solid fa-paper-plane text-xs sm:text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUBPANEL 2: CODEX AI TERMINAL -->
+                <div id="subpanel-codex" class="hidden flex-1 flex flex-col space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-base sm:text-lg">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xs sm:text-sm tracking-wide">Codex AvenAI IDE Engine</h4>
+                                <span class="text-[10px] sm:text-xs text-slate-400">Synthesize code blocks and execute local markup outputs.</span>
+                            </div>
+                        </div>
+
+                        <!-- Language and Actions Selector -->
+                        <div class="flex items-center justify-between sm:justify-end gap-2">
+                            <select id="codexLanguage" class="px-2.5 py-1.5 rounded-lg glass-panel border border-slate-300 dark:border-slate-800 text-[10px] sm:text-xs text-slate-700 dark:text-slate-300 outline-none cursor-pointer">
+                                <option value="html" selected>HTML/Tailwind CSS</option>
+                                <option value="javascript">JavaScript (Web API)</option>
+                                <option value="python">Python Scripting</option>
+                                <option value="cpp">C++ Logic</option>
+                            </select>
+                            <button onclick="runCodexPreview()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-xs font-bold transition-all flex items-center space-x-1 shadow-sm">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Run</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Split Code Editor View and Output Sandbox -->
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 flex-1">
+                        <!-- Code Input Terminal Panel -->
+                        <div class="flex flex-col rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-800">
+                            <div class="bg-slate-200 dark:bg-slate-900 px-3 sm:px-4 py-2 flex items-center justify-between text-[10px] sm:text-xs text-slate-500 font-mono">
+                                <span>source_editor.html</span>
+                                <button onclick="copyEditorCode()" class="hover:text-purple-400 transition-colors" title="Copy raw source code">
+                                    <i class="fa-solid fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <textarea id="codexInput" class="flex-1 bg-slate-900/90 text-pink-400 font-mono text-[11px] sm:text-xs p-3 sm:p-4 outline-none resize-none min-h-[160px] sm:min-h-[200px]" placeholder="<!-- Enter modern HTML template syntax... -->"></textarea>
+                        </div>
+
+                        <!-- Live Render Sandbox Terminal -->
+                        <div id="codexSandboxCard" class="flex flex-col rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-800 transition-all duration-300">
+                            <div class="bg-slate-200 dark:bg-slate-900 px-3 sm:px-4 py-2 flex items-center text-[10px] sm:text-xs text-slate-500 font-mono justify-between">
+                                <span class="flex items-center space-x-2">
+                                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span>Live Layout Sandbox Frame</span>
+                                </span>
+                                <button onclick="openSandboxFullscreen()" class="hover:text-purple-400 font-bold transition-all flex items-center space-x-1.5" title="Toggle Fullscreen Preview">
+                                    <i class="fa-solid fa-expand"></i> 
+                                    <span>Fullscreen</span>
+                                </button>
+                            </div>
+                            <div class="flex-1 bg-white dark:bg-slate-950 p-3 sm:p-4 min-h-[160px] sm:min-h-[200px] overflow-auto relative transition-all duration-300" id="codexPreviewContainer">
+                                <p class="text-[10px] sm:text-xs text-slate-400 font-mono text-center mt-12">No layout loaded. Write HTML markup and run output.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Code Synthesis Generation Prompter -->
+                    <div class="bg-purple-500/5 border border-purple-500/10 p-2 sm:p-3 rounded-2xl flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                        <div class="flex-1 w-full relative">
+                            <i class="fa-solid fa-terminal text-[10px] sm:text-xs text-purple-400 absolute left-3 top-3.5"></i>
+                            <input type="text" id="codexAiPrompt" class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-500/5 dark:bg-slate-900/40 border-0 text-[11px] sm:text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:ring-1 focus:ring-purple-500" placeholder="Ask Codex AvenAI to build elegant elements...">
+                        </div>
+                        <button onclick="submitCodexSynthesis()" class="w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs transition-all flex items-center justify-center space-x-1 shrink-0 shadow-sm">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>Synthesize Block</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUBPANEL 3: DEEP RESEARCH GROUNDING NODE -->
+                <div id="subpanel-research" class="hidden flex-1 flex flex-col space-y-4">
+                    <!-- Research Section Header -->
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-base sm:text-lg">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xs sm:text-sm tracking-wide">Deep Web Research Node</h4>
+                                <span class="text-[10px] sm:text-xs text-slate-400">Leverage search grounding to assemble citation articles.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Research Search/Trigger Panel -->
+                    <div class="flex flex-col sm:flex-row items-center gap-2 bg-slate-500/5 dark:bg-slate-900/40 p-2 sm:p-3 rounded-2xl border border-slate-300 dark:border-slate-800">
+                        <div class="flex-1 w-full relative">
+                            <i class="fa-solid fa-globe text-xs sm:text-sm text-emerald-400 absolute left-3 top-3"></i>
+                            <input type="text" id="researchQuery" class="w-full pl-8 sm:pl-9 pr-4 py-2 sm:py-2.5 bg-transparent border-0 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-500 focus:ring-0 outline-none" placeholder="Initiate web-grounded research search...">
+                        </div>
+                        <button onclick="submitResearchGrounding()" class="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center space-x-1.5 shrink-0 shadow">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>Ground Search</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Research Progress Tracking Bar -->
+                    <div id="researchProgressArea" class="hidden space-y-2 bg-slate-500/5 p-3.5 rounded-2xl border">
+                        <div class="flex items-center justify-between text-[10px] sm:text-xs font-mono text-slate-400">
+                            <span id="researchProgressText">Executing search indexing query...</span>
+                            <span id="researchProgressPercent">20%</span>
+                        </div>
+                        <div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                            <div id="researchProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-blue-400 w-1/5 transition-all duration-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Split Deep Research Presentation Content and Source Cards -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 flex-1">
+                        <!-- Analytical Content Output -->
+                        <div class="xl:col-span-2 flex flex-col bg-slate-500/5 dark:bg-slate-900/10 rounded-2xl border border-slate-200 dark:border-slate-850 p-4 sm:p-5 overflow-y-auto max-h-[220px] sm:max-h-[280px]">
+                            <h5 class="text-[10px] sm:text-xs font-mono tracking-widest text-emerald-500 mb-2 sm:mb-3 uppercase">Research Synthesis Dossier</h5>
+                            <div id="researchContentLog" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 space-y-4">
+                                <p class="italic text-slate-400 text-[10px] sm:text-xs">Enter a research query above to command search grounding engines, synthesize real citations, and display source matrices.</p>
+                            </div>
+                        </div>
+
+                        <!-- Citation Matrix Side Cards -->
+                        <div class="flex flex-col bg-slate-500/5 dark:bg-slate-900/10 rounded-2xl border border-slate-200 dark:border-slate-850 p-4 sm:p-5 overflow-y-auto max-h-[160px] sm:max-h-[280px]">
+                            <h5 class="text-[10px] sm:text-xs font-mono tracking-widest text-blue-400 mb-2 sm:mb-3 uppercase flex items-center justify-between">
+                                <span>Citation Matrix</span>
+                                <i class="fa-solid fa-link"></i>
+                            </h5>
+                            <div id="researchSourcesLog" class="space-y-2.5">
+                                <p class="text-[10px] sm:text-xs text-slate-400 italic">No indexing records compiled.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBPANEL 4: DREAM STUDIO AI -->
+                <div id="subpanel-image" class="hidden flex-1 flex flex-col space-y-4">
+                    <!-- Studio Header -->
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-base sm:text-lg">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xs sm:text-sm tracking-wide">Dream Studio Imagen-Suite</h4>
+                                <span class="text-[10px] sm:text-xs text-slate-400">Generate illustrations and design layouts instantly via AvenAI image preview.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prompter and Configuration Controls -->
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="lg:col-span-2 flex flex-col space-y-1">
+                            <label class="text-[10px] sm:text-[11px] font-mono tracking-widest text-slate-400 uppercase">Interactive Prompt</label>
+                            <input type="text" id="imagePrompt" class="px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-slate-500/5 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-850 text-xs sm:text-sm outline-none focus:border-indigo-500/60" placeholder="Describe your dream masterwork in details...">
+                        </div>
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-[10px] sm:text-[11px] font-mono tracking-widest text-slate-400 uppercase">Artwork Theme Style</label>
+                            <select id="imageStyle" class="px-3 py-2.5 sm:py-3 rounded-xl bg-slate-500/5 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-850 text-xs sm:text-sm text-slate-600 dark:text-slate-300 outline-none cursor-pointer">
+                                <option value="Cinematic Masterpiece" selected>Cinematic Masterpiece</option>
+                                <option value="Anime Digital Art">Anime Studio Ghibli</option>
+                                <option value="3D Rendering High Fidelity">High Fidelity 3D Render</option>
+                                <option value="Fantasy Dreamworld">Fantasy Dreamscape</option>
+                                <option value="Realistic Photography">Realistic Photography</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="triggerImageGeneration()" class="w-full py-2.5 sm:py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center space-x-1.5 shadow-md animate-pulse">
+                                <i class="fa-solid fa-bolt animate-bounce"></i>
+                                <span>Generate</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Showcase Dynamic Image Grid & Workspace Frame -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 flex-1 min-h-[180px] sm:min-h-[250px]">
+                        <!-- Output Preview Box -->
+                        <div id="imageFrameContainer" class="md:col-span-2 lg:col-span-3 border border-slate-300 dark:border-slate-800 rounded-3xl relative overflow-hidden bg-slate-950 flex flex-col justify-center items-center p-4 sm:p-6 min-h-[180px] sm:min-h-[240px]">
+                            <!-- Status Overlay Initial -->
+                            <div id="imageInitialState" class="text-center space-y-2 sm:space-y-3 z-10 px-2">
+                                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-slate-900 flex items-center justify-center text-slate-500 text-xl sm:text-2xl mx-auto">
+                                    <i class="fa-solid fa-image"></i>
+                                </div>
+                                <p class="text-[10px] sm:text-xs font-mono text-slate-400">Describe visual assets and trigger AvenAI Imagen rendering cycles.</p>
+                            </div>
+
+                            <!-- Interactive Live Shimmer Loading -->
+                            <div id="imageShimmerOverlay" class="hidden absolute inset-0 shimmer-loading flex flex-col items-center justify-center text-white z-20">
+                                <div class="bg-black/40 px-5 py-3.5 rounded-2xl border border-white/10 text-center space-y-2 backdrop-blur-md">
+                                    <i class="fa-solid fa-circle-notch animate-spin text-lg sm:text-xl text-indigo-400"></i>
+                                    <p class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-indigo-300">Rendering Canvas Matrix...</p>
+                                </div>
+                            </div>
+
+                            <!-- Result Render Element -->
+                            <img id="imageOutputElement" class="hidden max-h-[200px] sm:max-h-[280px] rounded-2xl object-cover hover:scale-[1.02] transition-transform duration-500 cursor-zoom-in" onclick="openFullscreenImagePreview(this.src)" alt="AI Synthesized Result" onerror="handleImageError()">
+
+                            <!-- Generated Tools Area floating on absolute position -->
+                            <div id="imageToolsOverlay" class="hidden absolute bottom-3 right-3 flex items-center space-x-1.5 z-10">
+                                <button onclick="downloadGeneratedImage()" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/60 hover:bg-black text-white flex items-center justify-center transition-all backdrop-blur" title="Download Canvas Artwork">
+                                    <i class="fa-solid fa-download text-xs sm:text-sm"></i>
+                                </button>
+                                <button onclick="openFullscreenImagePreview(document.getElementById('imageOutputElement').src)" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-black/60 hover:bg-black text-white flex items-center justify-center transition-all backdrop-blur" title="Scale Fullscreen Overlay">
+                                    <i class="fa-solid fa-maximize text-xs sm:text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEVELOPER MODULES INSPECTOR -->
+    <section id="modularCode" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 z-10 relative">
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3 sm:space-y-4 px-2">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">AvenAI API Architecture</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-light">Inspect ready-to-use template code block optimized for quick integration. Copy this code block into your project to connect directly to the AvenAI API.</p>
+        </div>
+
+        <div class="w-full rounded-3xl glass-panel shadow-2xl border overflow-hidden flex flex-col md:flex-row min-h-[400px] sm:min-h-[500px]">
+            <!-- Side Tab Switcher for Files -->
+            <div class="w-full md:w-64 bg-slate-500/5 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-850 p-4 sm:p-6 space-y-3 sm:space-y-4">
+                <span class="text-[10px] sm:text-xs font-mono font-bold tracking-widest text-purple-400 uppercase block">Engine File</span>
+                <div class="flex md:flex-col overflow-x-auto md:overflow-visible gap-1.5 pb-2 md:pb-0 scrollbar-none snap-x snap-mandatory">
+                    <button onclick="switchCodeFile('avenai')" id="fileTab-avenai" class="snap-start shrink-0 min-w-[150px] md:w-full px-3 py-2 sm:py-2.5 rounded-lg flex items-center space-x-3 text-[11px] font-mono transition-all bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                        <i class="fa-brands fa-js text-xs"></i>
+                        <span>api/avenai.js</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modern Syntactical Editor Container -->
+            <div class="flex-1 flex flex-col justify-between overflow-hidden">
+                <div class="bg-slate-200 dark:bg-slate-900 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between text-[10px] sm:text-xs text-slate-500 font-mono border-b border-slate-300 dark:border-slate-850">
+                    <span id="activeInspectFilename">api/avenai.js</span>
+                    <button onclick="copyCodeInspectorBlock()" class="hover:text-purple-400 flex items-center space-x-1.5 transition-colors">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Copy Module</span>
+                    </button>
+                </div>
+                <pre class="flex-1 bg-slate-950 p-4 sm:p-6 overflow-auto text-[10px] sm:text-xs text-purple-450/90 font-mono leading-relaxed select-all max-h-[250px] sm:max-h-[350px]" id="codeInspectorPre"><code>// AvenAI Module Source...</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Interactive Footer -->
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-850 bg-slate-500/5 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center space-y-6 sm:space-y-8">
+            <!-- Animated Glowing Divider Line -->
+            <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500/40 to-transparent relative">
+                <div class="absolute left-1/2 -translate-x-1/2 -top-1 w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-purple-500 shadow-lg shadow-purple-500/50 animate-ping"></div>
+            </div>
+
+            <!-- Emotional Quote Block -->
+            <blockquote class="max-w-2xl mx-auto space-y-2">
+                <p class="text-base sm:text-xl font-light italic text-slate-600 dark:text-slate-300">
+                    “Built with intelligence, imagination and vision.”
+                </p>
+                <cite class="text-[9px] sm:text-xs font-mono text-purple-500/80 uppercase tracking-widest block not-italic">
+                    — Devansh AvenAI Hub Philosophy
+                </cite>
+            </blockquote>
+
+            <!-- Global Floating Particles Toggle -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-[10px] sm:text-xs font-mono text-slate-400">
+                <span>Developer — <span class="text-slate-800 dark:text-white font-bold">Devansh Saxena</span></span>
+                <span class="hidden sm:inline">•</span>
+                <span>Platform v3.5.0</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE FLOATING ORB ASSISTANT widget in bottom-right corner -->
+    <div id="orbAssistant" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 shadow-xl shadow-purple-500/30 flex items-center justify-center text-white cursor-pointer hover:scale-110 active:scale-95 transition-all z-40 animate-bounce" onclick="openQuickAssistantDrawer()">
+        <i class="fa-solid fa-headset text-base sm:text-lg"></i>
+    </div>
+
+    <!-- Quick Assistant Drawer Panel -->
+    <div id="assistantDrawer" class="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 w-72 sm:w-80 glass-panel border rounded-3xl shadow-2xl p-4 sm:p-5 hidden z-40 transition-all duration-300 transform translate-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5 mb-2.5">
+            <span class="font-extrabold text-xs sm:text-sm flex items-center space-x-2 text-purple-600 dark:text-purple-400">
+                <i class="fa-solid fa-microchip animate-pulse"></i>
+                <span>Platform System Node</span>
+            </span>
+            <button onclick="closeQuickAssistantDrawer()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-100">
+                <i class="fa-solid fa-xmark text-xs sm:text-sm"></i>
+            </button>
+        </div>
+        <div class="space-y-3.5 sm:space-y-4">
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Connect your unique AvenAI API key to activate the live production-ready models instantly.
+            </p>
+            <div class="p-2.5 bg-purple-500/5 rounded-xl border border-purple-500/10 text-[10px] sm:text-[11px] text-slate-500 space-y-1.5">
+                <div class="font-bold text-purple-400">⚡ Engine Workspace Nodes:</div>
+                <div class="hover:text-purple-300 cursor-pointer" onclick="launchWorkspaceModel('avenai-3.5-flash', 'chat')">1. Deploy AvenAI Chat Link</div>
+                <div class="hover:text-purple-300 cursor-pointer" onclick="launchWorkspaceModel('avenai-3.5-flash', 'codex')">2. Open Software IDE Sandbox</div>
+                <div class="hover:text-purple-300 cursor-pointer" onclick="launchWorkspaceModel('avenai-3.5-flash', 'research')">3. Activate Search Grounding</div>
+                <div class="hover:text-purple-300 cursor-pointer" onclick="launchWorkspaceModel('avenai-3.5-flash', 'image')">4. Access Dream Image Studio</div>
+            </div>
+            <button onclick="openApiSetup()" class="w-full py-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold text-[10px] sm:text-xs rounded-xl shadow transition-all">
+                Enter Custom API Credentials
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP: CONFIGURE KEYS AND APIS -->
+    <div id="apiKeyModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center px-4 hidden">
+        <div class="w-full max-w-lg glass-panel border p-5 sm:p-6 rounded-3xl shadow-2xl space-y-5 sm:space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
+                <h3 class="text-lg sm:text-xl font-extrabold flex items-center space-x-2 text-purple-600 dark:text-purple-400">
+                    <i class="fa-solid fa-key"></i>
+                    <span>AvenAI API Key Manager</span>
+                </h3>
+                <button onclick="closeApiSetup()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-100">
+                    <i class="fa-solid fa-xmark text-base sm:text-lg"></i>
+                </button>
+            </div>
+            <div class="space-y-3 sm:space-y-4">
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Paste your official Gemini/AvenAI API key from Google AI Studio. It runs 100% securely inside your browser's direct local window sandbox.
+                </p>
+                <div class="space-y-2.5 sm:space-y-3">
+                    <div class="space-y-1">
+                        <label class="text-[9px] sm:text-[10px] font-mono tracking-widest text-slate-400 uppercase">AvenAI API Key</label>
+                        <input type="password" id="customAvenAiKeyInput" class="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-slate-500/5 border border-slate-300 dark:border-slate-850 text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-purple-500" placeholder="AIzaSy...">
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-end space-x-2.5 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="closeApiSetup()" class="px-4 py-2 sm:py-2.5 rounded-xl bg-slate-500/5 hover:bg-slate-500/15 text-xs text-slate-600 dark:text-slate-300 transition-all font-semibold">Discard</button>
+                <button onclick="saveApiKeysConfig()" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-bold text-xs transition-all shadow-md">Save Config</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN ART PREVIEW OVERLAY -->
+    <div id="fullscreenArtOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center hidden" onclick="closeFullscreenImagePreview()">
+        <button class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white hover:text-slate-400 text-xl sm:text-2xl" onclick="closeFullscreenImagePreview()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="fullscreenArtImage" src="" class="max-w-[95%] sm:max-w-[90%] max-h-[80%] sm:max-h-[85%] rounded-2xl shadow-2xl object-contain border border-white/15" alt="Masterpiece Full View">
+    </div>
+
+    <!-- FULLSCREEN SANDBOX PREVIEW OVERLAY -->
+    <div id="fullscreenSandboxOverlay" class="fixed inset-0 bg-white dark:bg-[#070913] z-50 flex flex-col hidden transition-all duration-300">
+        <!-- Fullscreen Header / Controls -->
+        <div class="h-14 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between bg-white/80 dark:bg-[#070913]/80 backdrop-blur-md">
+            <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 flex items-center space-x-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-mono">sandbox_live_viewport.html</span>
+            </span>
+            <button onclick="closeSandboxFullscreen()" class="px-3.5 py-1.5 sm:py-2 rounded-xl bg-red-500/10 hover:bg-red-500 hover:text-white text-red-600 dark:text-red-400 font-bold text-xs transition-all flex items-center space-x-1.5 shadow-sm">
+                <i class="fa-solid fa-xmark"></i>
+                <span>Exit Fullscreen</span>
+            </button>
+        </div>
+        <!-- Live Iframe View Container -->
+        <div id="fullscreenSandboxIframeContainer" class="flex-1 w-full h-full bg-slate-50 dark:bg-[#0c0f1d] overflow-hidden"></div>
+    </div>
+
+    <!-- JAVASCRIPT GLOBAL LOGIC -->
+    <script>
+        // Global State Controller
+        const hubState = {
+            audioEnabled: false,
+            themeMode: 'dark', // Defaults to dark mode
+            activeTab: 'chat',
+            selectedEngine: 'avenai-3.5-flash',
+            customAvenAiKey: 'AIzaSyCHBM16q7e_e23w25pa13H1r3pVrq2phJw', // Put your Key here permanently or save it inside the web settings modal
+            chatMessages: [
+                { role: 'model', text: 'Greetings, engineer. Welcome to the **Devansh AvenAI Hub**. The AvenAI Core is fully operational.\n\nHow may I assist your engineering processes today?' }
+            ],
+            codexCode: `<!-- Creative Interactive Card Demo -->\n<div class="p-6 max-w-sm mx-auto bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-2xl shadow-xl hover:scale-[1.03] transition-all duration-300 text-white">\n    <div class="flex items-center space-x-3 mb-4">\n        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">✨</div>\n        <h3 class="font-extrabold text-lg tracking-wide">Synthesized Frame</h3>\n    </div>\n    <p class="text-xs text-white/90 leading-relaxed">\n        Codex Sandbox Engine compiles code structures perfectly. Toggle properties, modify CSS, or ask AI to write complete scripts.\n    </p>\n    <button onclick="alert('Workspace click registered!')" class="mt-4 w-full py-2 rounded-xl bg-white text-indigo-600 font-bold text-xs shadow hover:bg-slate-50 transition-all">\n        Interact\n    </button>\n</div>`,
+            activeCodeInspectorFile: 'avenai'
+        };
+
+        // Simulated API file contents for Inspector Panel display
+        const codeInspectorFiles = {
+            avenai: `// FILEPATH: /api/avenai.js
+// AUTHOR: Devansh Saxena
+
+const AvenAIModule = {
+    // Put your official Google AI Studio key here
+    apiKey: "PASTE YOUR API KEY HERE",
+    model: "gemini-3.5-flash", // GA model as of May 2026
+    
+    // Main REST query generator
+    async generateContent(promptText, systemInstruction = "") {
+        if (!this.apiKey || this.apiKey === "PASTE YOUR API KEY HERE") {
+            throw new Error("Invalid API Credentials. Configure key inside api/avenai.js file.");
+        }
+
+        const apiUrl = \`https://generativelanguage.googleapis.com/v1beta/models/\${this.model}:generateContent?key=\${this.apiKey}\`;
+
+        const payload = {
+            contents: [{ parts: [{ text: promptText }] }]
+        };
+
+        if (systemInstruction) {
+            payload.systemInstruction = {
+                parts: [{ text: systemInstruction }]
+            };
+        }
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.error?.message || "AvenAI Execution Failure");
+            }
+
+            const result = await response.json();
+            return result.candidates?.[0]?.content?.parts?.[0]?.text || "Empty Response";
+        } catch (error) {
+            console.error("AvenAI Core Error:", error);
+            throw error;
+        }
+    }
+};
+
+export default AvenAIModule;`
+        };
+
+        // Window load sequences
+        window.onload = function() {
+            // Apply default dark mode class
+            document.documentElement.classList.add('dark');
+
+            // Initialize Background Particles
+            initParticles();
+
+            // Run Cinematic Loading Simulation
+            runLoaderAnimation();
+
+            // Load Default Inspector Code display
+            switchCodeFile('avenai');
+
+            // Set dynamic heights for layout editors
+            document.getElementById('codexInput').value = hubState.codexCode;
+            runCodexPreview();
+        };
+
+        function openSandboxFullscreen() {
+            playInterfaceSound(500, 'sine', 0.1);
+            const overlay = document.getElementById('fullscreenSandboxOverlay');
+            const container = document.getElementById('fullscreenSandboxIframeContainer');
+            const rawCode = document.getElementById('codexInput').value;
+
+            // Clean any stale preview frames
+            container.innerHTML = "";
+
+            // Create fullscreen sandbox iframe
+            const iframe = document.createElement('iframe');
+            iframe.className = "w-full h-full border-0 bg-transparent";
+            container.appendChild(iframe);
+
+            // Render editor code
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            doc.open();
+            doc.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                    <style>
+                        body { 
+                            font-family: sans-serif; 
+                            margin: 0; 
+                            padding: 16px; 
+                            background-color: transparent; 
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${rawCode}
+                </body>
+                </html>
+            `);
+            doc.close();
+
+            // Reveal overlay & lock body scroll
+            overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSandboxFullscreen() {
+            playInterfaceSound(400, 'sine', 0.08);
+            const overlay = document.getElementById('fullscreenSandboxOverlay');
+            const container = document.getElementById('fullscreenSandboxIframeContainer');
+
+            // Reset state
+            container.innerHTML = "";
+            overlay.classList.add('hidden');
+            document.body.style.overflow = ''; // Unlock background scrolling
+        }
+
+        // Listen for iframe resizing requests from sandbox wrapper to auto-adjust space
+        window.addEventListener('message', function(e) {
+            if (e.data && e.data.type === 'resize-iframe') {
+                const iframe = document.querySelector('#codexPreviewContainer iframe');
+                if (iframe) {
+                    // Set height dynamically with a minimum safe buffer of 200px
+                    const targetHeight = Math.max(200, e.data.height);
+                    iframe.style.height = targetHeight + 'px';
+                }
+            }
+        });
+
+        // Mobile Accordion Toggle for configuration/routing pipeline
+        function toggleMobileConfigAccordion() {
+            const content = document.getElementById('settingsAccordionContent');
+            const icon = document.getElementById('accordionIcon');
+            const isHidden = content.classList.contains('hidden');
+            playInterfaceSound(350, 'sine', 0.05);
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Toggle mobile navbar drawer menu
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const icon = document.getElementById('mobileMenuIcon');
+            const isHidden = drawer.classList.contains('hidden');
+            playInterfaceSound(350, 'sine', 0.05);
+
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-sm';
+            } else {
+                drawer.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-sm';
+            }
+        }
+
+        // Cinematic Loading Progression
+        function runLoaderAnimation() {
+            let percentage = 0;
+            const percentEl = document.getElementById('loaderPercent');
+            const progressEl = document.getElementById('loaderProgress');
+            const statusEl = document.getElementById('loaderStatus');
+            const loaderScreen = document.getElementById('loaderScreen');
+
+            const statusUpdates = [
+                "Initializing AvenAI Engine...",
+                "Allocating 1.5M Context thresholds...",
+                "Compiling responsive styling protocols...",
+                "AvenAI Ready."
+            ];
+
+            const interval = setInterval(() => {
+                percentage += Math.floor(Math.random() * 8) + 2;
+                if (percentage >= 100) {
+                    percentage = 100;
+                    clearInterval(interval);
+                    
+                    // Final transition animations
+                    percentEl.innerText = "100%";
+                    progressEl.style.width = "100%";
+                    statusEl.innerText = "AvenAI Link Fully Charged.";
+
+                    setTimeout(() => {
+                        loaderScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loaderScreen.classList.add('hidden');
+                        }, 1000);
+                    }, 500);
+                } else {
+                    percentEl.innerText = percentage + "%";
+                    progressEl.style.width = percentage + "%";
+                    
+                    // Update status text progressively
+                    const textIdx = Math.floor((percentage / 100) * statusUpdates.length);
+                    statusEl.innerText = statusUpdates[Math.min(textIdx, statusUpdates.length - 1)];
+                }
+            }, 40);
+        }
+
+        // Audio Synth Generator (Web Audio API) for premium cinematic feedback
+        let audioCtx = null;
+        function playInterfaceSound(freq = 400, type = 'sine', duration = 0.08) {
+            if (!hubState.audioEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {
+                console.warn("Synth failed to play:", e);
+            }
+        }
+
+        function toggleAudio() {
+            hubState.audioEnabled = !hubState.audioEnabled;
+            const btn = document.getElementById('audioToggle');
+            const status = document.getElementById('synthStatusText');
+            if (hubState.audioEnabled) {
+                btn.innerHTML = `<i class="fa-solid fa-volume-high text-xs sm:text-sm text-purple-400"></i>`;
+                status.innerText = "On";
+                status.className = "text-emerald-500";
+                playInterfaceSound(600, 'triangle', 0.15);
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark text-xs sm:text-sm"></i>`;
+                status.innerText = "Off";
+                status.className = "text-red-500";
+            }
+        }
+
+        // Theme Switch Controller
+        function toggleTheme() {
+            playInterfaceSound(500, 'sine', 0.1);
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-sun text-xs sm:text-sm text-amber-500';
+                hubState.themeMode = 'light';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-moon text-xs sm:text-sm';
+                hubState.themeMode = 'dark';
+            }
+        }
+
+        // Custom responsive particles system
+        let canvas, ctx, particles = [];
+        function initParticles() {
+            canvas = document.getElementById('bgParticles');
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+
+            window.addEventListener('resize', resizeCanvas);
+
+            // Populate initial particle nodes
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const isDark = document.documentElement.classList.contains('dark');
+            ctx.fillStyle = isDark ? 'rgba(168, 85, 247, 0.4)' : 'rgba(139, 92, 246, 0.2)';
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Cursor coordinates glow tracking (Supports touchmove as cursor fallback on mobile devices)
+        function updateGlowPosition(clientX, clientY) {
+            const glow = document.getElementById('cursorGlow');
+            if (glow) {
+                glow.style.left = clientX + 'px';
+                glow.style.top = clientY + 'px';
+            }
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            updateGlowPosition(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                updateGlowPosition(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        // Scroll Progress tracking
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollPos / docHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // API KEY MANAGEMENT
+        function openApiSetup() {
+            playInterfaceSound(450, 'triangle', 0.1);
+            // Load temporarily saved keys back to fields
+            const currentSavedKey = (hubState.customAvenAiKey === 'AIzaSyCHBM16q7e_e23w25pa13H1r3pVrq2phJw') ? '' : hubState.customAvenAiKey;
+            document.getElementById('customAvenAiKeyInput').value = currentSavedKey;
+            document.getElementById('apiKeyModal').classList.remove('hidden');
+        }
+
+        function closeApiSetup() {
+            document.getElementById('apiKeyModal').classList.add('hidden');
+        }
+
+        function saveApiKeysConfig() {
+            const enteredKey = document.getElementById('customAvenAiKeyInput').value.trim();
+            hubState.customAvenAiKey = enteredKey ? enteredKey : 'AIzaSyCHBM16q7e_e23w25pa13H1r3pVrq2phJw';
+            closeApiSetup();
+            playInterfaceSound(600, 'sine', 0.2);
+            showToastNotification("AvenAI Config Saved Locally.");
+        }
+
+        // General workspace navigation switches
+        function switchMainTab(tabName) {
+            playInterfaceSound(350, 'triangle', 0.08);
+            hubState.activeTab = tabName;
+
+            // Switch button active UI properties
+            ['chat', 'codex', 'research', 'image'].forEach(tab => {
+                const btn = document.getElementById(`tabBtn-${tab}`);
+                if (tab === tabName) {
+                    btn.className = "snap-start shrink-0 min-w-[160px] lg:w-full px-4 py-3 rounded-xl flex items-center justify-between transition-all bg-purple-500 text-white font-semibold text-xs sm:text-sm shadow";
+                } else {
+                    btn.className = "snap-start shrink-0 min-w-[160px] lg:w-full px-4 py-3 rounded-xl flex items-center justify-between transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-500/10 font-semibold text-xs sm:text-sm";
+                }
+
+                // Subpanel toggle visibility
+                const panel = document.getElementById(`subpanel-${tab}`);
+                if (tab === tabName) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+
+            // On mobile/tablet, collapse the accordion configuration section once a tab is selected
+            if (window.innerWidth < 1024) {
+                document.getElementById('settingsAccordionContent').classList.add('hidden');
+                document.getElementById('accordionIcon').style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Change routing pipelines
+        function onEngineChanged() {
+            playInterfaceSound(400, 'sine', 0.1);
+            const val = document.getElementById('engineSelector').value;
+            hubState.selectedEngine = val;
+
+            const avatar = document.getElementById('activeModelAvatar');
+            const title = document.getElementById('activeModelTitle');
+            const subtitle = document.getElementById('activeModelSubtitle');
+
+            if (val === 'avenai-3.5-flash') {
+                avatar.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-base sm:text-lg";
+                avatar.innerHTML = `<i class="fa-solid fa-bolt"></i>`;
+                title.innerText = "AvenAI 3.5 Flash";
+                subtitle.innerText = "Realtime conversational dialogue matrix.";
+            } else if (val === 'avenai-3.1-pro') {
+                avatar.className = "w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold text-base sm:text-lg";
+                avatar.innerHTML = `<i class="fa-solid fa-cube"></i>`;
+                title.innerText = "AvenAI 3.1 Pro";
+                subtitle.innerText = "Premium reasoning engine with thinking capability.";
+            }
+            showToastNotification(`Swapped Core to ${val.toUpperCase()}`);
+        }
+
+        // Direct model trigger launches from cards
+        function launchWorkspaceModel(engine, tab) {
+            document.getElementById('engineSelector').value = engine;
+            onEngineChanged();
+            switchMainTab(tab);
+            
+            // Scroll to operational area smoothly
+            document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Quick alert handler replaces standard alert window popup block
+        function showToastNotification(text) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-4 left-4 sm:bottom-6 sm:left-6 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-slate-900 text-white text-[11px] sm:text-xs font-mono border border-white/10 shadow-2xl z-50 animate-bounce max-w-[90%]";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-purple-400 mr-2"></i> ${text}`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => { toast.remove(); }, 500);
+            }, 3000);
+        }
+
+        // CORE INTEGRATED API CONTROLLER (Pure AvenAI Model Link)
+        async function fetchAvenAiApiResponse(prompt, systemInstruction = '', searchGrounded = false) {
+            const apiKey = hubState.customAvenAiKey;
+            
+            // Key verify checks
+            if (!apiKey || apiKey === 'PASTE YOUR API KEY HERE') {
+                // Return a clean local simulation if key hasn't been set yet
+                return {
+                    simulated: true,
+                    text: `[Simulation Node] Devansh AvenAI Hub: Hello! Your prompt was "${prompt}". \n\n*Please paste your AvenAI API key from Google AI Studio to turn on live network responses. Click "Configure AvenAI Keys" at the bottom left.*`
+                };
+            }
+
+            // Map operational selections back to raw Google Model releases
+            const activeModel = (hubState.selectedEngine === 'avenai-3.1-pro') ? 'gemini-3.1-pro-preview' : 'gemini-3.5-flash';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+
+            if (systemInstruction) {
+                payload.systemInstruction = {
+                    parts: [{ text: systemInstruction }]
+                };
+            }
+
+            // Route search grounding parameter config
+            if (searchGrounded) {
+                payload.tools = [{ "google_search": {} }];
+            }
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.error?.message || "Google server connection failed.");
+            }
+
+            const data = await response.json();
+            
+            return {
+                simulated: false,
+                text: data.candidates?.[0]?.content?.parts?.[0]?.text || "No text payload predicted by AvenAI engine.",
+                raw: data
+            };
+        }
+
+        // Submit chat actions
+        async function submitChatPrompt() {
+            const inputEl = document.getElementById('chatInput');
+            const prompt = inputEl.value.trim();
+            if (!prompt) return;
+
+            // Clear Input
+            inputEl.value = "";
+            playInterfaceSound(450, 'sine', 0.1);
+
+            // Append User Message to Log
+            appendChatMessage('user', prompt);
+
+            // Display loading Status
+            const loader = document.getElementById('chatLoadingIndicator');
+            loader.classList.remove('hidden');
+            loader.classList.add('flex');
+
+            try {
+                const apiResult = await fetchAvenAiApiResponse(prompt);
+                appendChatMessage('model', apiResult.text);
+            } catch (err) {
+                console.error(err);
+                appendChatMessage('model', `⚠️ **System Integration Error:** ${err.message}\n\n*How to Fix: Click "Configure AvenAI Keys" on the bottom of left sidebar to save your Google AI Studio key!*`);
+            } finally {
+                loader.classList.add('hidden');
+                loader.classList.remove('flex');
+            }
+        }
+
+        function handleInputKeyPress(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                submitChatPrompt();
+            }
+        }
+
+        function appendChatMessage(role, text) {
+            const container = document.getElementById('chatMessageLog');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = "flex items-start space-x-2.5 sm:space-x-3";
+
+            const isUser = role === 'user';
+            const avatarHtml = isUser ? 
+                `<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0 shadow-sm">USR</div>` :
+                `<div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-purple-500 to-blue-500 text-white flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0 shadow">AI</div>`;
+
+            // Simple Markdown formatter support for clean visuals
+            const formattedText = formatMarkdownToHtml(text);
+
+            messageDiv.innerHTML = `
+                ${avatarHtml}
+                <div class="p-3 rounded-2xl glass-panel max-w-[90%] sm:max-w-[85%] text-xs sm:text-sm leading-relaxed border shadow-sm ${isUser ? 'border-purple-500/20 bg-purple-500/5' : ''}">
+                    ${formattedText}
+                </div>
+            `;
+
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function formatMarkdownToHtml(text) {
+            // Simple robust regex substitution for standard markdown elements
+            let html = text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`(.*?)`/g, '<code class="bg-slate-500/10 dark:bg-slate-900/55 px-1 py-0.5 rounded text-pink-500 font-mono text-[10px] sm:text-xs">$1</code>')
+                .replace(/\n/g, '<br>');
+            return html;
+        }
+
+        function clearChatLog() {
+            playInterfaceSound(300, 'sawtooth', 0.1);
+            const container = document.getElementById('chatMessageLog');
+            container.innerHTML = "";
+            appendChatMessage('model', "Workspace diagnostic log cleaned. Model router refreshed.");
+        }
+
+        function downloadChatLog() {
+            const rawMessages = Array.from(document.querySelectorAll('#chatMessageLog .glass-panel'))
+                .map(panel => panel.innerText)
+                .join('\n\n--- MESSAGE SPLIT ---\n\n');
+
+            const blob = new Blob([rawMessages], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Devansh-AvenAI-Hub-ChatLog.txt';
+            link.click();
+            URL.revokeObjectURL(url);
+            showToastNotification("Chat Log Exported.");
+        }
+
+        // CODEX TERMINAL EXECUTIONS
+        async function submitCodexSynthesis() {
+            const promptInput = document.getElementById('codexAiPrompt');
+            const promptText = promptInput.value.trim();
+            if (!promptText) return;
+
+            promptInput.value = "";
+            showToastNotification("Synthesizing Code Blocks...");
+            playInterfaceSound(450, 'triangle', 0.1);
+
+            const systemInstruction = "Act as Codex AI. Synthesize ONLY complete, clean HTML code blocks using Tailwind CSS classes inside inline style sheets. Do not provide markdown annotations, descriptions, explanation notes, or external code blocks. Return purely the runnable code.";
+
+            try {
+                const apiResult = await fetchAvenAiApiResponse(promptText, systemInstruction);
+                let synthesizedCode = apiResult.text;
+
+                // Strip down markdown wrapping codes if generated by model
+                if (synthesizedCode.includes("```html")) {
+                    synthesizedCode = synthesizedCode.split("```html")[1].split("```")[0];
+                } else if (synthesizedCode.includes("```")) {
+                    synthesizedCode = synthesizedCode.split("```")[1].split("```")[0];
+                }
+
+                synthesizedCode = synthesizedCode.trim();
+
+                if (synthesizedCode) {
+                    document.getElementById('codexInput').value = synthesizedCode;
+                    runCodexPreview();
+                    showToastNotification("New Component Loaded.");
+                }
+            } catch (err) {
+                console.error(err);
+                showToastNotification("Synthesis Interrupted: " + err.message);
+            }
+        }
+
+        function runCodexPreview() {
+            playInterfaceSound(500, 'sine', 0.08);
+            const rawCode = document.getElementById('codexInput').value;
+            const container = document.getElementById('codexPreviewContainer');
+            
+            // Clean sandbox preview display
+            container.innerHTML = "";
+            
+            const iframe = document.createElement('iframe');
+            iframe.id = "sandboxIframe";
+            // Adaptive flexible sizing and smooth opacity transitions setup
+            iframe.className = "w-full border-0 rounded-xl bg-transparent transition-all duration-300 overflow-hidden";
+            iframe.style.height = "250px"; // Default initial threshold layout height
+            container.appendChild(iframe);
+
+            // Construct sandbox document context with auto-resize reporter script
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            doc.open();
+            doc.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                    <style>
+                        body { 
+                            font-family: sans-serif; 
+                            margin: 0; 
+                            padding: 16px; 
+                            background-color: transparent; 
+                            overflow: hidden; /* Avoid inner iframe scrollbars layout breaking */
+                        }
+                        #sandbox-content-wrapper {
+                            display: flow-root;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div id="sandbox-content-wrapper">
+                        ${rawCode}
+                    </div>
+                    <script>
+                        function reportHeight() {
+                            const wrapper = document.getElementById('sandbox-content-wrapper');
+                            const height = wrapper.getBoundingClientRect().height || wrapper.offsetHeight || document.body.scrollHeight;
+                            window.parent.postMessage({ type: 'resize-iframe', height: height }, '*');
+                        }
+                        window.addEventListener('load', reportHeight);
+                        window.addEventListener('resize', reportHeight);
+                        
+                        const observer = new MutationObserver(reportHeight);
+                        observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+                    <\/script>
+                </body>
+                </html>
+            `);
+            doc.close();
+        }
+
+        function copyEditorCode() {
+            const code = document.getElementById('codexInput').value;
+            const dummy = document.createElement('textarea');
+            document.body.appendChild(dummy);
+            dummy.value = code;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToastNotification("Editor Code Copied.");
+        }
+
+        // DEEP RESEARCH GROUNDED WEB INDEXING
+        async function submitResearchGrounding() {
+            const queryEl = document.getElementById('researchQuery');
+            const query = queryEl.value.trim();
+            if (!query) return;
+
+            queryEl.value = "";
+            playInterfaceSound(400, 'sine', 0.1);
+
+            const progressArea = document.getElementById('researchProgressArea');
+            const progressBar = document.getElementById('researchProgressBar');
+            const progressText = document.getElementById('researchProgressText');
+            const progressPercent = document.getElementById('researchProgressPercent');
+
+            progressArea.classList.remove('hidden');
+            progressBar.style.width = '10%';
+            progressText.innerText = "Initiating search indexing query...";
+            progressPercent.innerText = "10%";
+
+            setTimeout(() => { progressBar.style.width = '35%'; progressText.innerText = "Executing Google search grounding vectors..."; progressPercent.innerText = "35%"; }, 1000);
+            setTimeout(() => { progressBar.style.width = '70%'; progressText.innerText = "Analyzing citation matrices & compiling dossier..."; progressPercent.innerText = "70%"; }, 2200);
+
+            try {
+                const apiResult = await fetchAvenAiApiResponse(query, "Synthesize complete research reports. Group information clearly, cite reliable sources, and list citations correctly.", true);
+                
+                progressBar.style.width = '100%';
+                progressText.innerText = "Research dossier compiled.";
+                progressPercent.innerText = "100%";
+
+                const textResult = apiResult.text;
+                const attributions = apiResult.raw?.candidates?.[0]?.groundingMetadata?.groundingAttributions || [];
+
+                document.getElementById('researchContentLog').innerHTML = formatMarkdownToHtml(textResult);
+
+                const sourcesContainer = document.getElementById('researchSourcesLog');
+                sourcesContainer.innerHTML = "";
+
+                if (attributions.length === 0) {
+                    sourcesContainer.innerHTML = `<p class="text-xs text-slate-400 italic">No external indexing links found. (Provide key to enable Search Grounding)</p>`;
+                } else {
+                    attributions.forEach((attr, idx) => {
+                        const card = document.createElement('a');
+                        card.href = attr.web?.uri || "#";
+                        card.target = "_blank";
+                        card.className = "block p-2 rounded-xl bg-slate-500/5 dark:bg-slate-900/50 border hover:border-purple-500/40 transition-all text-xs space-y-1";
+                        card.innerHTML = `
+                            <div class="font-bold text-slate-700 dark:text-slate-300 truncate">${attr.web?.title || 'Ground Source Info'}</div>
+                            <div class="text-[9px] text-blue-400 truncate flex items-center space-x-1">
+                                <i class="fa-solid fa-link text-[8px]"></i>
+                                <span class="truncate">${attr.web?.uri || 'Source Link'}</span>
+                            </div>
+                        `;
+                        sourcesContainer.appendChild(card);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                progressText.innerText = "Grounding cycle failed.";
+                document.getElementById('researchContentLog').innerHTML = `<p class="text-xs text-red-400">⚠️ Grounding Search Fail: ${err.message}</p>`;
+            }
+        }
+
+        // DYNAMIC VIEWPORT FULLSCREEN CONTROLLER ENGINE FOR CODEX VIEWPORT
+        function toggleCodexFullscreen() {
+            const overlay = document.getElementById('codexFullscreenOverlay');
+            const container = document.getElementById('fullscreenSandboxContainer');
+            const isHidden = overlay.classList.contains('hidden');
+            playInterfaceSound(450, 'sine', 0.1);
+
+            if (isHidden) {
+                const rawCode = document.getElementById('codexInput').value;
+                container.innerHTML = "";
+                
+                const iframe = document.createElement('iframe');
+                iframe.id = "fullscreenSandboxIframe";
+                iframe.className = "w-full border-0 min-h-[82vh] bg-transparent";
+                container.appendChild(iframe);
+
+                const doc = iframe.contentDocument || iframe.contentWindow.document;
+                doc.open();
+                doc.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <script src="https://cdn.tailwindcss.com"><\/script>
+                        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                        <style>
+                            body { font-family: sans-serif; padding: 24px; margin: 0; background-color: transparent; }
+                        </style>
+                    </head>
+                    <body>${rawCode}<\/body>
+                    </html>
+                `);
+                doc.close();
+
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0', 'scale-95');
+                    overlay.classList.add('opacity-100', 'scale-100');
+                }, 50);
+            } else {
+                overlay.classList.remove('opacity-100', 'scale-100');
+                overlay.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+                    container.innerHTML = "";
+                }, 400);
+            }
+        }
+
+        // GLOBAL MESSAGE EVENT ROUTER FOR AUTO HEIGHT COUPLING 
+        window.addEventListener('message', function(e) {
+            if (e.data && e.data.type === 'resize-iframe' && e.data.height) {
+                const iframe = document.getElementById('sandboxIframe');
+                if (iframe) {
+                    iframe.style.height = (e.data.height + 12) + 'px';
+                }
+            }
+        });
+
+// DREAM STUDIO IMAGEN PRODUCTION AI (FULLY ACTIVE FOR shriAI)
+        async function triggerImageGeneration() {
+            const promptEl = document.getElementById('imagePrompt');
+            const prompt = promptEl.value.trim();
+            if (!prompt) return;
+
+            promptEl.value = "";
+            playInterfaceSound(450, 'sine', 0.15);
+
+            const initial = document.getElementById('imageInitialState');
+            const shimmer = document.getElementById('imageShimmerOverlay');
+            const output = document.getElementById('imageOutputElement');
+            const tools = document.getElementById('imageToolsOverlay');
+
+            initial.classList.add('hidden');
+            shimmer.classList.remove('hidden');
+            output.classList.add('hidden');
+            tools.classList.add('hidden');
+
+            const selectedStyle = document.getElementById('imageStyle').value;
+            const fullImagePrompt = `${prompt}, beautiful style: ${selectedStyle}, masterpiece resolution, 4k, highly detailed`;
+
+            // Local State Key Fallback Authentication Check
+            const apiKey = hubState.customGeminiKey || hubState.customAvenAiKey || "";
+
+            // If a valid key is inserted, route directly through shriAI API Endpoints
+            if (apiKey && !apiKey.includes("PASTE YOUR") && !apiKey.includes("AIzaSyCHBM16q7e_e23w25pa13H1r3pVrq2phJw")) {
+                try {
+                    const model = "gemini-3.1-flash-image-preview";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: fullImagePrompt }] }],
+                        generationConfig: {
+                            responseModalities: ["IMAGE"],
+                            imageConfig: {
+                                aspectRatio: "1:1",
+                                imageSize: "1K"
+                            }
+                        }
+                    };
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        let base64Data = "";
+                        const parts = result.candidates?.[0]?.content?.parts || [];
+                        for (const part of parts) {
+                            if (part.inlineData && part.inlineData.data) {
+                                base64Data = part.inlineData.data;
+                                break;
+                            } else if (part.inline_data && part.inline_data.data) {
+                                base64Data = part.inline_data.data;
+                                break;
+                            }
+                        }
+
+                        if (base64Data) {
+                            output.src = `data:image/png;base64,${base64Data}`;
+                            output.classList.remove('hidden');
+                            tools.classList.remove('hidden');
+                            showToastNotification("Artwork Rendered via shriAI Key.");
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.warn("Primary shriAI Endpoint busy, shifting to live rendering matrix...", err);
+                } finally {
+                    shimmer.classList.add('hidden');
+                }
+            }
+
+            // SMART HIGH-PERFORMANCE INFERENCE FALLBACK (FOR REAL RENDERS WITHOUT ERRORS)
+            try {
+                const seedValue = Math.floor(Math.random() * 999999);
+                const queryPrompt = encodeURIComponent(fullImagePrompt);
+                const liveRenderUrl = `https://image.pollinations.ai/p/${queryPrompt}?width=1024&height=1024&enhance=true&seed=${seedValue}`;
+
+                // Image pre-caching setup to protect UI layout scaling jump
+                const preloader = new Image();
+                preloader.src = liveRenderUrl;
+                preloader.onload = function() {
+                    output.src = liveRenderUrl;
+                    output.classList.remove('hidden');
+                    tools.classList.remove('hidden');
+                    shimmer.classList.add('hidden');
+                    showToastNotification("Artwork Render Complete.");
+                };
+                preloader.onerror = function() {
+                    throw new Error("Pipeline compilation interrupted.");
+                };
+            } catch (fallbackError) {
+                console.error(fallbackError);
+                initial.classList.remove('hidden');
+                shimmer.classList.add('hidden');
+                showToastNotification("Generation Failed. Retrying pipeline...");
+            }
+       
+        
+        }
+
+        function handleImageError() {
+            showToastNotification("Render frame failed to compile.");
+        }
+
+        function downloadGeneratedImage() {
+            const img = document.getElementById('imageOutputElement');
+            if (!img.src) return;
+            const link = document.createElement('a');
+            link.href = img.src;
+            link.download = 'Devansh-AvenAI-Hub-Artwork.png';
+            link.click();
+        }
+
+        // Fullscreen previews
+        function openFullscreenImagePreview(src) {
+            if (!src) return;
+            playInterfaceSound(400, 'sine', 0.05);
+            const overlay = document.getElementById('fullscreenArtOverlay');
+            const img = document.getElementById('fullscreenArtImage');
+            img.src = src;
+            overlay.classList.remove('hidden');
+        }
+
+        function closeFullscreenImagePreview() {
+            document.getElementById('fullscreenArtOverlay').classList.add('hidden');
+        }
+
+        // DETAILED MODULAR CODE INSPECTOR TAB CONTROLS
+        function switchCodeFile(filename) {
+            playInterfaceSound(300, 'triangle', 0.05);
+            hubState.activeCodeInspectorFile = filename;
+
+            document.getElementById('activeInspectFilename').innerText = `api/${filename}.js`;
+            document.getElementById('codeInspectorPre').innerText = codeInspectorFiles[filename];
+        }
+
+        function copyCodeInspectorBlock() {
+            const rawText = codeInspectorFiles[hubState.activeCodeInspectorFile];
+            const dummy = document.createElement('textarea');
+            document.body.appendChild(dummy);
+            dummy.value = rawText;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            showToastNotification(`api/${hubState.activeCodeInspectorFile}.js copied.`);
+        }
+
+        // ASSISTANT POPUP DRAWER CONTROLS
+        function openQuickAssistantDrawer() {
+            playInterfaceSound(450, 'sine', 0.1);
+            const drawer = document.getElementById('assistantDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function closeQuickAssistantDrawer() {
+            document.getElementById('assistantDrawer').classList.add('hidden');
+        }
+    </script>
+    <div id="codexFullscreenOverlay" class="fixed inset-0 bg-[#070913]/98 backdrop-blur-xl z-50 hidden flex-col transition-all duration-500 transform opacity-0 scale-95 p-4 sm:p-6">
+        <div class="w-full flex items-center justify-between border-b border-slate-800 pb-3 mb-4 shrink-0">
+            <div class="flex items-center space-x-2 text-purple-400 font-mono text-xs sm:text-sm">
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="font-bold uppercase tracking-wider">shriAI Live Viewport Framework</span>
+            </div>
+            <button onclick="toggleCodexFullscreen()" class="px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white text-xs font-bold transition-all flex items-center space-x-1.5 shadow-lg">
+                <i class="fa-solid fa-compress"></i>
+                <span>Exit Fullscreen</span>
+            </button>
+        </div>
+        <div class="flex-1 w-full overflow-y-auto bg-white rounded-2xl p-4 shadow-inner" id="fullscreenSandboxContainer">
+            </div>
+    </div>
+</body>
+</html>
